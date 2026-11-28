@@ -19,6 +19,8 @@ static noreturn void print_help(int exit_code)
 		"  cat    <path> <image>             Print a regular file\n"
 		"  cp     [options] <source> <destination> <image>\n"
 		"                                    Copy a host file into an image\n"
+		"  ln     [-s] <target> <linkpath> <image>\n"
+		"                                    Create a symbolic link in an image\n"
 		"  check  [options] <image>          Check inode, block and directory consistency\n"
 		"\n"
 		"Run '" BRKFS_PROG
@@ -71,6 +73,10 @@ int main(int argc, char *argv[])
 	if (!strcmp(cmd, "cp")) {
 		set_prog_name(BRKFS_PROG " cp");
 		return cmd_cp(argc - 1, argv + 1);
+	}
+	if (!strcmp(cmd, "ln") || !strcmp(cmd, "symlink")) {
+		set_prog_name(BRKFS_PROG " ln");
+		return cmd_ln(argc - 1, argv + 1);
 	}
 	if (!strcmp(cmd, "check")) {
 		set_prog_name(BRKFS_PROG " check");

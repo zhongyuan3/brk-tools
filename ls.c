@@ -104,6 +104,9 @@ static void mode_str(char out[11], uint32_t mode)
 	case S_IFREG:
 		out[0] = '-';
 		break;
+	case S_IFLNK:
+		out[0] = 'l';
+		break;
 	default:
 		out[0] = '?';
 		break;

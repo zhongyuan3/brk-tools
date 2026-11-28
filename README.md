@@ -13,6 +13,7 @@ info.c        info command
 ls.c          ls command
 cat.c         cat command
 cp.c          cp command
+ln.c          ln (symbolic link) command
 check.c       filesystem consistency checker and repair
 common.c      shared image I/O, path handling and error helpers
 common.h      shared host-side declarations
@@ -68,6 +69,7 @@ Show all commands:
 | `ls`     | List a directory inside an image |
 | `cat`    | Print a regular file from an image to stdout |
 | `cp`     | Copy a host file or directory into an image |
+| `ln`     | Create a symbolic link inside an image |
 | `check`  | Check inode, block and directory consistency; optionally repair |
 
 Every command accepts `--help`:
@@ -119,10 +121,14 @@ without writing anything.
 
 # Copy a directory recursively and create destination parents as needed
 ./brkfs cp -r --parents ./etc /etc rootfs.img
+
+# Create a symbolic link (the -s flag is required)
+./brkfs ln -s /usr/bin/sh /bin/sh rootfs.img
 ```
 
-Paths passed to `ls`, `cat` and `cp` are paths inside the image, not host
-paths.
+Paths passed to `ls`, `cat`, `cp` and `ln` are paths inside the image, not
+host paths.  `ln` only supports symbolic links; the link target may be
+absolute or relative and is not checked for existence.
 
 ### Check and repair
 
@@ -139,8 +145,8 @@ kernel.
 
 The BRK userland `scripts/mkrootfs.sh` uses this tool to create the rootfs
 image.  It calls `mkfs`, then `cp` for the FHS directory skeleton, binaries,
-configuration files and tests.  Building a rootfs therefore requires both this
-repository and the kernel/userland trees.
+configuration files and tests, and `ln` for symbolic-link aliases.  Building a
+rootfs therefore requires both this repository and the kernel/userland trees.
 
 ## License
 

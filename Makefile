@@ -4,7 +4,7 @@ HOST_CFLAGS += -Wall -Wextra -Werror -O2 -std=gnu11 -MMD -MP -DNDEBUG
 
 BRKFS := brkfs
 
-BRKFS_OBJS := main.o mkfs.o info.o cp.o ls.o cat.o check.o common.o
+BRKFS_OBJS := main.o mkfs.o info.o cp.o ln.o ls.o cat.o check.o common.o
 
 all: $(BRKFS)
 
